@@ -1,0 +1,43 @@
+dependencies:
+  esp-idf-lib/encoder:
+    component_hash: f7e7b371d8e540a008d048a6deb5c8d762f8e183725c178796a7b20b88c2e4c4
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 4.0.0
+  esp-idf-lib/esp_idf_lib_helpers:
+    component_hash: 2b46288d7500846fe9f5ca7bfa2597067de9e38d94fb0d6ff834639ab02734ba
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.4.2
+  espressif/esp_tinyusb:
+    component_hash: 0bd9c57b7d17a45336a54949fe49f728c405b6775239dacebed818231d474929
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32s2
+    - esp32s3
+    - esp32p4
+    - esp32h4
+    - esp32s31
+    version: 3.0.1
+  idf:
+    source:
+      type: idf
+    version: 6.1.1
+direct_dependencies:
+- esp-idf-lib/encoder
+- esp-idf-lib/esp_idf_lib_helpers
+- espressif/esp_tinyusb
+- idf
+manifest_hash: 84fa3dd89e6bcee885480e96068fac45b2234f667f5e7ffd0f1d15d0216f5c86
+target: esp32s3
+version: 3.0.0
