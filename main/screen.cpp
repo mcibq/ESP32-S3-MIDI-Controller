@@ -520,19 +520,19 @@ void Screen::showEncoderEvent(const EncoderEvent &event)
             break;
 
 
-        case EncoderEventType::BUTTON_CLICKED:
+        case EncoderEventType::BUTTON_RELEASED:
 
             snprintf(
                 line1,
                 sizeof(line1),
-                "ENCODER %d",
-                event.encoder_id + 1
+                "CC %d",
+                MyEncoder::encoder_cc[event.encoder_id]
             );
 
             snprintf(
                 line2,
                 sizeof(line2),
-                "CLICKED"
+                "ASSIGNED"
             );
 
             break;

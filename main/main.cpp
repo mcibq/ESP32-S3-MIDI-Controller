@@ -85,6 +85,14 @@ extern "C" void app_main(void)
                     encoderEvent.value
                 );
             }
+            if (encoderEvent.type == EncoderEventType::BUTTON_PRESSED)
+            {
+                midi_controller.sendNote(MyEncoder::button_notes[encoderEvent.encoder_id], 100);
+            }
+            else if (encoderEvent.type == EncoderEventType::BUTTON_RELEASED)
+            {
+                midi_controller.sendNote(MyEncoder::button_notes[encoderEvent.encoder_id], 0);
+            }
         }
 
         

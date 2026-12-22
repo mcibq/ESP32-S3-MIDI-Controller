@@ -16,7 +16,9 @@ const MyEncoder::Pins MyEncoder::pins[ENCODER_COUNT] = {
 const uint8_t MyEncoder::encoder_cc[ENCODER_COUNT] = {
         16, 17, 18, 19
     };
-
+const uint8_t MyEncoder::button_notes[4] = {
+    64, 65, 66, 67
+};
 esp_err_t MyEncoder::init()
 {
     event_queue = xQueueCreate(32, sizeof(EncoderEvent));
@@ -93,8 +95,8 @@ void MyEncoder::handleCallback(
             data.type = EncoderEventType::BUTTON_PRESSED;
             break;
 
-        case RE_ET_BTN_CLICKED:
-            data.type = EncoderEventType::BUTTON_CLICKED;
+        case RE_ET_BTN_RELEASED:
+            data.type = EncoderEventType::BUTTON_RELEASED;
             break;
 
         default:

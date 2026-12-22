@@ -46,7 +46,7 @@ enum class JoystickEventType
 enum class EncoderEventType {
         ROTATED,
         BUTTON_PRESSED,
-        BUTTON_CLICKED
+        BUTTON_RELEASED
     };
 
     struct EncoderEvent {

@@ -19,6 +19,7 @@ public:
     uint8_t sendValue(int direction, int encoder_id);
     // MIDI CC controllers
     static const uint8_t encoder_cc[ENCODER_COUNT];
+    static const uint8_t button_notes[4];
     void receiveFirstValue(uint8_t value, int encoder_id);
 private:
     struct Pins {

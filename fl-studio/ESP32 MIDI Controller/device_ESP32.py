@@ -378,7 +378,10 @@ BTN_REC = 60
 BTN_PLAY = 61
 BTN_STOP = 62
 BTN_UNDO = 63
-
+BTN_ENC1 = 64
+BTN_ENC2 = 65
+BTN_ENC3 = 66
+BTN_ENC4 = 67
 
 def OnMidiIn(event):
 
@@ -391,7 +394,7 @@ def OnMidiIn(event):
     note = event.data1
 
     # Rozpoznanie naszych czterech przycisków
-    if note not in (BTN_REC, BTN_PLAY, BTN_STOP, BTN_UNDO):
+    if note not in (BTN_REC, BTN_PLAY, BTN_STOP, BTN_UNDO, BTN_ENC1, BTN_ENC2, BTN_ENC3, BTN_ENC4):
         return
 
     # Blokujemy komunikat MIDI, żeby nie uruchamiał nuty instrumentu
@@ -418,6 +421,14 @@ def OnMidiIn(event):
 
     elif note == BTN_UNDO:
         general.undo()
+    elif BTN_ENC1 <= note <= BTN_ENC4:
+
+        encoder_id = note - 63
+
+        link_encoder_to_last_tweaked(
+            encoder_id,
+            event
+        )
 def debug_synth1_parameters(channel):
 
     print("\n=== SYNTH1 PARAMETER SCAN ===")
@@ -483,4 +494,20 @@ def get_initial_param_value(plugin_name, param_index, channel):
         channel
     )
 
+def link_encoder_to_last_tweaked(encoder_id, event):
 
+    cc = 15 + encoder_id
+    midi_channel = event.midiChan
+
+    result = device.linkToLastTweaked(
+        cc,
+        midi_channel,
+        False
+    )
+
+    print("Link ENC{} -> CC{} | Result: {}".format(
+        encoder_id, cc, result
+    ))
+
+
+    print("==========================\n")
